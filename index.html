@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Adventure: Run to the Finish!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- UI Overlay for Scores and Progress -->
+        <div id="ui-overlay">
+            <div id="score-board">🪙 Coins: <span id="score">0</span></div>
+            <div id="progress-container">
+                <span class="label">Distance to Goal:</span>
+                <div id="progress-bar-bg">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- The Game Viewport -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Instructions bottom banner -->
+        <div id="instructions">Press <b>SPACEBAR</b> or <b>CLICK / TAP</b> the screen to jump!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
