@@ -3,28 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learning Adventure: Run to the Finish!</title>
+    <title>Learning Adventure</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="game-container">
-        <!-- UI Overlay for Scores and Progress -->
-        <div id="ui-overlay">
-            <div id="score-board">🪙 Coins: <span id="score">0</span></div>
-            <div id="progress-container">
-                <span class="label">Distance to Goal:</span>
-                <div id="progress-bar-bg">
-                    <div id="progress-bar"></div>
+    <div class="game-container">
+        <h1 class="game-title">LEARNING ADVENTURE: THE RUNNER QUEST</h1>
+
+        <div id="game-frame">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-left">
+                    <span class="hud-label">Level: <span id="hud-level">1</span></span>
+                </div>
+                <div class="hud-center">
+                    <div class="coin-icon"></div>
+                    <span class="hud-label">Coins: <span id="hud-coins">0</span></span>
+                </div>
+                <div class="hud-right">
+                    <span class="hud-label">Distance: <span id="hud-distance" class="highlight">0m</span></span>
+                </div>
+            </div>
+
+            <!-- Progress Bar to Next Level Flag (60 Seconds) -->
+            <div id="progress-wrapper">
+                <div id="progress-bar"></div>
+            </div>
+
+            <!-- Canvas Viewport -->
+            <canvas id="gameCanvas" width="960" height="420"></canvas>
+
+            <!-- WELCOME SCREEN & AVATAR SELECTION OVERLAY -->
+            <div id="welcome-modal" class="modal-overlay">
+                <div class="modal-card">
+                    <h2>Welcome Runner!</h2>
+                    <p>Run endlessly through the quest. Jump over obstacles, collect gold coins, and clear level flags every 1 minute!</p>
+                    
+                    <p class="select-heading">Select Your Character:</p>
+                    <div class="avatar-options">
+                        <div class="avatar-box selected" onclick="selectAvatar('steve', this)">
+                            <div class="avatar-icon">🧱</div>
+                            <span>Steve</span>
+                        </div>
+                        <div class="avatar-box" onclick="selectAvatar('angela', this)">
+                            <div class="avatar-icon">🐱</div>
+                            <span>Angela</span>
+                        </div>
+                    </div>
+
+                    <button class="start-btn" onclick="startGame()">START ADVENTURE</button>
+                </div>
+            </div>
+
+            <!-- Bottom Menu Bar -->
+            <div id="bottom-bar">
+                <div class="bar-buttons">
+                    <button class="menu-btn" onclick="alert('Controls: Press SPACEBAR or CLICK screen to Jump!')">Controls</button>
+                    <button class="menu-btn" onclick="restartGame()">Restart</button>
+                </div>
+                <div class="bar-status">
+                    <span class="version">v1.2</span>
+                    <span class="status-indicator">Player: Active</span>
                 </div>
             </div>
         </div>
-        
-        <!-- The Game Viewport -->
-        <canvas id="gameCanvas"></canvas>
-
-        <!-- Instructions bottom banner -->
-        <div id="instructions">Press <b>SPACEBAR</b> or <b>CLICK / TAP</b> the screen to jump!</div>
     </div>
 
     <script src="script.js"></script>

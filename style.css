@@ -1,90 +1,240 @@
-/* Center everything nicely on the website */
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #031c26;
+    background-image: 
+        radial-gradient(circle at 50% 50%, #063445 0%, #031c26 100%),
+        linear-gradient(0deg, rgba(0, 200, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #1a252f;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    user-select: none;
+    min-height: 100vh;
+    color: #ffffff;
 }
 
-#game-container {
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+}
+
+#game-frame {
     position: relative;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    border-radius: 12px;
+    width: 960px;
+    border: 2px solid #57a6c9;
+    box-shadow: 0 0 25px rgba(0, 150, 220, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    background: #000;
+    border-radius: 4px;
     overflow: hidden;
 }
 
-canvas {
-    display: block;
-    background: linear-gradient(#b3e5fc, #ffcc80); /* Bright sky to warm ground gradient */
-    cursor: pointer;
-}
-
-/* UI Layout over the top of the canvas */
-#ui-overlay {
+/* HUD STYLING (Adjusted smaller font) */
+#hud {
     position: absolute;
-    top: 15px;
-    left: 20px;
-    right: 20px;
+    top: 8px;
+    left: 12px;
+    right: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    pointer-events: none; /* Allows clicks to pass through to the canvas */
+    z-index: 10;
+    pointer-events: none;
 }
 
-#score-board {
-    color: #ffffff;
-    font-size: 26px;
-    font-weight: 800;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
-    background: rgba(0, 0, 0, 0.3);
-    padding: 5px 15px;
-    border-radius: 20px;
-}
-
-#progress-container {
+.hud-left, .hud-center, .hud-right {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
+    gap: 6px;
 }
 
-.label {
-    color: white;
-    font-size: 12px;
+.hud-label {
+    font-size: 18px;
     font-weight: bold;
-    text-transform: uppercase;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-    margin-bottom: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
 }
 
-#progress-bar-bg {
-    width: 220px;
-    height: 16px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 10px;
-    overflow: hidden;
+.highlight {
+    color: #fce83a;
+}
+
+.coin-icon {
+    width: 20px;
+    height: 20px;
+    background: #ffd700;
+    border: 2px solid #000;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* PROGRESS BAR */
+#progress-wrapper {
+    position: absolute;
+    top: 36px;
+    left: 12px;
+    right: 12px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #000;
+    z-index: 10;
 }
 
 #progress-bar {
     width: 0%;
     height: 100%;
-    background: #2ecc71; /* Green loading bar */
-    box-shadow: 0 0 10px #2ecc71;
-    transition: width 0.1s linear;
+    background: linear-gradient(180deg, #bde3f0 0%, #68b3cf 100%);
+    box-shadow: 0 0 6px rgba(189, 227, 240, 0.8);
 }
 
-#instructions {
+canvas {
+    display: block;
+    image-rendering: pixelated;
+    background: #63c0f8;
+    cursor: pointer;
+}
+
+/* WELCOME MODAL OVERLAY */
+.modal-overlay {
     position: absolute;
-    bottom: 50px;
-    left: 0;
-    right: 0;
+    inset: 0;
+    background: rgba(3, 28, 38, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.modal-card {
+    background: #0d2633;
+    border: 2px solid #57a6c9;
+    border-radius: 8px;
+    padding: 24px;
     text-align: center;
-    color: #34495e;
-    font-size: 16px;
-    pointer-events: none;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.modal-card h2 {
+    font-size: 22px;
+    color: #4cc9f0;
+    margin-bottom: 8px;
+}
+
+.modal-card p {
+    font-size: 13px;
+    color: #d1f3ff;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.select-heading {
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 8px !important;
+}
+
+.avatar-options {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.avatar-box {
+    border: 2px solid #3f84a3;
+    border-radius: 6px;
+    padding: 10px;
+    width: 90px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.2s;
+}
+
+.avatar-box:hover, .avatar-box.selected {
+    border-color: #4cc9f0;
+    background: rgba(76, 201, 240, 0.2);
+}
+
+.avatar-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.start-btn {
+    background: #4cc9f0;
+    color: #031c26;
+    border: none;
+    padding: 10px 24px;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.start-btn:hover {
+    background: #70d6ff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BOTTOM BAR */
+#bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0d2633;
+    border-top: 2px solid #3f84a3;
+    padding: 6px 12px;
+}
+
+.bar-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.menu-btn {
+    background: #0d2633;
+    border: 1px solid #3f84a3;
+    color: #d1f3ff;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.menu-btn:hover {
+    background: #194359;
+}
+
+.bar-status {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+}
+
+.version {
+    color: #8bbcd4;
+}
+
+.status-indicator {
+    color: #55ff55;
 }
